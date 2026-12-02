@@ -10,7 +10,7 @@
 <title>AUTO TECH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: alternating dark/light bands joined by flowing gradient "light-trail" waves; one cinematic hero, everything else quiet. */
 :root{
@@ -392,6 +392,31 @@ a.channel{text-decoration:none;color:inherit;cursor:pointer}
   .foot-grid a{font-size:17px}
   .foot-base{font-size:15px}
 }
+/* ---------- LANGUAGE SWITCH ---------- */
+.lang-btn{height:40px;min-width:52px;padding:0 12px;border-radius:11px;border:1px solid var(--line-dark);background:rgba(255,255,255,.04);color:var(--white);font:600 14px/1 "Readex Pro",var(--f-body);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.lang-btn:hover{border-color:rgba(34,211,238,.6);color:var(--cyan)}
+html[lang="ar"]{--f-display:"Readex Pro","Segoe UI",Tahoma,sans-serif;--f-body:"Readex Pro","Segoe UI",Tahoma,sans-serif;--f-mono:"Readex Pro","Segoe UI",Tahoma,sans-serif}
+html[lang="ar"] .lang-btn{font-family:var(--f-body)}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .about-statement{letter-spacing:0;font-weight:700;line-height:1.3}
+html[lang="ar"] .eyebrow,html[lang="ar"] .proj-kind,html[lang="ar"] .hero-tags li,html[lang="ar"] .channel small,html[lang="ar"] .foot-grid h4,html[lang="ar"] .pill,html[lang="ar"] .pm-tabs,html[lang="ar"] .float small,html[lang="ar"] .f-auto .flow{letter-spacing:0;text-transform:none}
+html[lang="ar"] .eyebrow{font-size:13.5px}
+html[lang="ar"] .logo,html[lang="ar"] .foot-big,html[lang="ar"] .cval,html[lang="ar"] time{font-family:"Unbounded","Arial Black",system-ui,sans-serif}
+html[lang="ar"] .cval,html[lang="ar"] time{font-family:"JetBrains Mono",ui-monospace,monospace}
+html[lang="ar"] .channel strong.cval{font-family:"Figtree",system-ui,sans-serif}
+[dir="rtl"] .btn .arrow,[dir="rtl"] .svc-link svg,[dir="rtl"] .wa-go svg{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover .arrow,[dir="rtl"] .svc-link:hover svg{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .channel:hover{transform:translateX(-4px)}
+[dir="rtl"] .track-fill{transform-origin:right;background:linear-gradient(270deg,var(--red),var(--orange),var(--violet),var(--cyan))}
+[dir="rtl"] .step li{padding-left:0;padding-right:14px}
+[dir="rtl"] .step li::before{left:auto;right:0}
+[dir="rtl"] .field label{left:auto;right:15px;transform-origin:right top}
+[dir="rtl"] .field select{background-position:left 14px center;padding-right:14px;padding-left:38px}
+[dir="rtl"] .mobile-menu{clip-path:circle(0% at 44px 44px)}
+[dir="rtl"] .mobile-menu.open{clip-path:circle(150% at 44px 44px)}
+[dir="rtl"] .nav-links a::after{transform-origin:left}
+[dir="rtl"] .nav-links a:hover::after,[dir="rtl"] .nav-links a.active::after{transform-origin:right}
+@media (max-width:640px){.lang-btn{height:44px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -414,6 +439,7 @@ a.channel{text-decoration:none;color:inherit;cursor:pointer}
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Arabic"><span lang="ar">عربي</span></button>
         <a href="#contact" class="btn btn-primary btn-sm magnetic">Start a project</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
       </div>
@@ -747,6 +773,35 @@ a.channel{text-decoration:none;color:inherit;cursor:pointer}
   </div>
 </footer>
 
+<script>
+(function(){
+  var AR = {"Services": "الخدمات", "Systems": "الأنظمة", "About": "من نحن", "Process": "مراحل العمل", "Contact": "تواصل معنا", "Start a project": "ابدأ مشروعك", "Business software · Iraq": "برمجيات للأعمال · العراق", "AUTO TECH designs and builds management systems, custom software and automation that replace spreadsheets, paper and repeated manual work.": "تصمّم AUTO TECH وتبني أنظمة إدارة وبرمجيات خاصة وأتمتة تحلّ محل الجداول والورق والعمل اليدوي المتكرر.", "See what we build": "شاهد ما نبنيه", "Booking": "الحجوزات", "Attendance": "الحضور", "Education": "التعليم", "Retail": "المتاجر", "Automation": "الأتمتة", "Appointments · Today": "المواعيد · اليوم", "Week": "أسبوع", "Day": "يوم", "Consultation · Room 2": "استشارة · غرفة 2", "Confirmed": "مؤكد", "Follow-up visit": "زيارة متابعة", "New": "جديد", "Initial checkup": "فحص أولي", "Pending": "بالانتظار", "Review session": "جلسة مراجعة", "Checked in · 08:02": "سجّل حضوره · 08:02", "Reminder": "تذكير", "Report": "تقرير", "Software that fits how your business already works.": "برمجيات تناسب طريقة عملك الحالية.", "We start from your daily operations and build the tools around them. Every system is made for your team, your data and your workflow.": "نبدأ من عملك اليومي ونبني الأدوات حوله. كل نظام مصمّم لفريقك وبياناتك وطريقة عملك.", "Business Systems": "أنظمة الإدارة", "Management systems for bookings, staff, students, stock and customers, in one place.": "أنظمة لإدارة الحجوزات والموظفين والطلاب والمخزون والزبائن في مكان واحد.", "Admin dashboards and reports": "لوحات تحكم وتقارير", "User roles and permissions": "أدوار وصلاحيات للمستخدمين", "Web and mobile access": "يعمل على الويب والموبايل", "Explore": "اكتشف", "Custom Software": "برمجيات خاصة", "Web applications built from scratch when off-the-shelf tools don't match your process.": "تطبيقات ويب نبنيها من الصفر عندما لا تناسب البرامج الجاهزة طريقة عملك.", "Requirements mapped with your team": "نحدد المتطلبات مع فريقك", "Clean, maintainable code": "كود نظيف وسهل التطوير", "Integrations with tools you use": "ربط مع الأدوات التي تستخدمها", "AI Automation": "أتمتة بالذكاء الاصطناعي", "Practical AI added to your system to handle reminders, replies, sorting and routine reports.": "ذكاء اصطناعي عملي يُضاف لنظامك للتذكيرات والردود والفرز والتقارير الروتينية.", "Automatic notifications and follow-ups": "إشعارات ومتابعات تلقائية", "Smart search and data entry help": "بحث ذكي ومساعدة في إدخال البيانات", "Added to your existing system": "يُضاف إلى نظامك الحالي", "Digital Solutions": "حلول رقمية", "Websites, online catalogs and customer-facing pages connected to your system.": "مواقع وكتالوجات إلكترونية وصفحات للزبائن مرتبطة بنظامك.", "Product browsing and ordering pages": "صفحات لعرض المنتجات وطلبها", "Online booking for customers": "حجز إلكتروني للزبائن", "Fast on any phone": "سريع على أي موبايل", "Our system": "نظامنا", "Our system for": "نظامنا", "real operations.": "لعمل حقيقي.", "Hadir is our employee attendance app, set up for your company and your team.": "حاضر هو تطبيقنا لحضور الموظفين، نجهّزه لشركتك وفريقك.", "Employee attendance · Android · iPhone · Web": "حضور الموظفين · أندرويد · آيفون · ويب", "Hadir · حاضر": "حاضر · Hadir", "Employees check in and out from the app on their phones. Managers see who's in and track working hours from a web dashboard or from the app.": "يسجّل الموظف دخوله وخروجه من التطبيق على موبايله، ويرى المدير من حضر ويتابع ساعات العمل من لوحة الويب أو من التطبيق.", "Check in from the phone": "البصمة من الموبايل", "Hours tracked": "حساب الساعات", "Web dashboard": "لوحة تحكم ويب", "Admin in the app": "إدارة من التطبيق", "About AUTO TECH": "عن AUTO TECH", "We're a new software company in Iraq with one goal: give local businesses": "نحن شركة برمجيات جديدة في العراق بهدف واحد: أن نقدّم للأعمال المحلية", "systems that actually get used": "أنظمة تُستخدم فعلاً", ", every day.": "، كل يوم.", "Many businesses still run on paper, notebooks and scattered spreadsheets. We replace that with clear, simple software built around the way your team already works.": "كثير من الأعمال ما زالت تعتمد على الورق والدفاتر والجداول المتفرقة. نستبدلها ببرمجيات واضحة وبسيطة مبنية حول طريقة عمل فريقك.", "Management systems are our core. AI comes in where it saves real time, not as decoration.": "أنظمة الإدارة هي أساس عملنا، والذكاء الاصطناعي نضيفه حيث يوفّر وقتاً حقيقياً، لا للزينة.", "Practical first": "العملي أولاً", "We build what solves a daily problem, then improve from real use.": "نبني ما يحل مشكلة يومية، ثم نطوّره من الاستخدام الحقيقي.", "Built around your team": "مبني حول فريقك", "Screens and steps match how your staff work, so adoption is easy.": "الشاشات والخطوات تطابق طريقة عمل موظفيك، فيسهل اعتمادها.", "Grows with you": "يكبر معك", "Start with what you need now and add modules as the business grows.": "ابدأ بما تحتاجه الآن وأضف أقساماً جديدة مع نمو عملك.", "From first conversation to a working system.": "من أول حديث إلى نظام يعمل.", "Four clear stages, with you involved at each one.": "أربع مراحل واضحة، وأنت معنا في كل واحدة.", "Discovery": "الاكتشاف", "We learn how your business runs today and where time is lost.": "نتعرّف على طريقة سير عملك اليوم وأين يضيع الوقت.", "Meetings with your team": "اجتماعات مع فريقك", "Current workflow review": "مراجعة طريقة العمل الحالية", "Planning": "التخطيط", "We define the features, screens and timeline, and agree on scope.": "نحدد الميزات والشاشات والجدول الزمني ونتفق على نطاق العمل.", "Feature list & priorities": "قائمة الميزات والأولويات", "Screen designs to review": "تصاميم الشاشات للمراجعة", "Development": "التطوير", "We build in stages and show you progress so you can test early.": "نبني على مراحل ونريك التقدّم لتجرّب مبكراً.", "Regular demos": "عروض دورية", "Your feedback built in": "ملاحظاتك تدخل في العمل", "Launch": "الإطلاق", "We set up the system, train your staff and stay available after go-live.": "نجهّز النظام وندرّب موظفيك ونبقى متاحين بعد التشغيل.", "Data setup & training": "تجهيز البيانات والتدريب", "Ongoing support": "دعم مستمر", "Tell us what you want to": "أخبرنا ما الذي تريد", "automate.": "أتمتته.", "Describe your business and the problem you want solved. We'll reply with next steps.": "صف عملك والمشكلة التي تريد حلّها، وسنرد عليك بالخطوات التالية.", "Your name": "اسمك", "Business name": "اسم النشاط", "Phone or WhatsApp": "الهاتف أو واتساب", "Business system": "نظام إدارة", "Custom software": "برمجيات خاصة", "AI automation": "أتمتة بالذكاء الاصطناعي", "Digital solution": "حل رقمي", "Not sure yet": "لست متأكداً بعد", "Service": "الخدمة", "What do you need?": "ماذا تحتاج؟", "Your message is prepared here. Copy it and send it to us on WhatsApp or email.": "تُجهَّز رسالتك هنا. انسخها وأرسلها لنا على واتساب أو الإيميل.", "Prepare inquiry": "جهّز الرسالة", "Your inquiry is ready": "رسالتك جاهزة", "Copy message": "انسخ الرسالة", "WhatsApp": "واتساب", "Chat": "محادثة", "Email": "الإيميل", "Copy": "نسخ", "Location": "الموقع", "Iraq": "العراق", "Not sure what you need?": "لست متأكداً مما تحتاجه؟", "Send a short description of your business. We'll suggest where a system would save the most time.": "أرسل وصفاً قصيراً لعملك، وسنقترح أين يوفّر النظام أكبر وقت.", "Management systems, custom software and automation for businesses in Iraq.": "أنظمة إدارة وبرمجيات خاصة وأتمتة للأعمال في العراق.", "Company": "الشركة", "What we build": "ماذا نبني", "Business systems": "أنظمة الإدارة", "AUTO TECH. All rights reserved.": "AUTO TECH. جميع الحقوق محفوظة.", "Back to top": "للأعلى"};
+  var H1_AR = "نبني الأنظمة التي <span class=\"grad-text\">يعتمد عليها عملك.</span>";
+  var root = document.documentElement, h1 = document.getElementById('heroTitle');
+  var H1_EN = h1 ? h1.innerHTML : '';
+  var entries = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+    var p = n.parentElement; if (!p) return NodeFilter.FILTER_REJECT;
+    if (p.closest('script,style,svg,#heroTitle,.lang-btn,.cval')) return NodeFilter.FILTER_REJECT;
+    return AR.hasOwnProperty(n.data.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  var n; while ((n = walker.nextNode())) { var t = n.data.trim(); var lead = n.data.match(/^\s*/)[0], trail = n.data.match(/\s*$/)[0]; entries.push({ n: n, en: n.data, ar: lead + AR[t] + trail }); }
+  var btn = document.getElementById('langBtn');
+  function apply(lang, initial){
+    var ar = lang === 'ar';
+    root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr';
+    for (var i = 0; i < entries.length; i++) entries[i].n.data = ar ? entries[i].ar : entries[i].en;
+    if (h1 && (!initial || ar)) h1.innerHTML = ar ? H1_AR : H1_EN;
+    if (btn) { btn.innerHTML = ar ? '<span lang="en">EN</span>' : '<span lang="ar">عربي</span>'; btn.setAttribute('aria-label', ar ? 'Switch to English' : 'التبديل إلى العربية'); }
+    try { localStorage.setItem('at-lang', root.lang); } catch (e) {}
+    if (!initial && window.ScrollTrigger) setTimeout(function(){ window.ScrollTrigger.refresh(); }, 50);
+  }
+  window.atLang = function(){ return root.lang === 'ar' ? 'ar' : 'en'; };
+  var saved = 'en'; try { saved = localStorage.getItem('at-lang') || 'en'; } catch (e) {}
+  if (/^#?ar$/.test(location.hash)) saved = 'ar';
+  if (saved === 'ar') apply('ar', true);
+  if (btn) btn.addEventListener('click', function(){ apply(root.lang === 'ar' ? 'en' : 'ar', false); });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -906,12 +961,12 @@ a.channel{text-decoration:none;color:inherit;cursor:pointer}
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fName = document.getElementById('f-name'); const name = fName.value.trim(), phone = form.phone.value.trim(), msg = form.message.value.trim();
-    setErr(fName, name ? '' : 'Enter your name so we know who to reply to.');
-    setErr(form.phone, phone.replace(/\D/g,'').length >= 7 ? '' : 'Enter a phone or WhatsApp number we can reach.');
-    setErr(form.message, msg.length >= 10 ? '' : 'Describe what you need in a sentence or two.');
+    setErr(fName, name ? '' : (window.atLang()==='ar' ? 'اكتب اسمك حتى نعرف لمن نرد.' : 'Enter your name so we know who to reply to.'));
+    setErr(form.phone, phone.replace(/\D/g,'').length >= 7 ? '' : (window.atLang()==='ar' ? 'اكتب رقم هاتف أو واتساب نقدر نتواصل عليه.' : 'Enter a phone or WhatsApp number we can reach.'));
+    setErr(form.message, msg.length >= 10 ? '' : (window.atLang()==='ar' ? 'اكتب ما تحتاجه بجملة أو جملتين.' : 'Describe what you need in a sentence or two.'));
     if (!name || phone.replace(/\D/g,'').length < 7 || msg.length < 10) { form.querySelector('.err input, .err textarea').focus(); return; }
     const biz = form.business.value.trim();
-    rText.textContent = `Hello AUTO TECH,\n\nName: ${name}${biz ? '\nBusiness: ' + biz : ''}\nPhone: ${phone}\nService: ${form.service.value}\n\n${msg}`;
+    rText.textContent = window.atLang()==='ar' ? `مرحباً AUTO TECH،\n\nالاسم: ${name}${biz ? '\nالنشاط: ' + biz : ''}\nالهاتف: ${phone}\nالخدمة: ${form.service.value}\n\n${msg}` : `Hello AUTO TECH,\n\nName: ${name}${biz ? '\nBusiness: ' + biz : ''}\nPhone: ${phone}\nService: ${form.service.value}\n\n${msg}`;
     result.hidden = false;
     if (hasGsap && !reduce) gsap.from(result, {y:16, opacity:0, duration:.5, ease:'power3.out'});
     result.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'nearest'});
@@ -919,8 +974,8 @@ a.channel{text-decoration:none;color:inherit;cursor:pointer}
   ['f-name','f-phone','f-msg'].forEach(id => { const el = document.getElementById(id); el.addEventListener('input', () => setErr(el, '')); });
 
   function copyText(text, btn, label){
-    const done = () => { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600); };
-    const fallback = () => { const r = document.createRange(); const node = btn.closest('.channel')?.querySelector('.cval') || rText; r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press copy'; };
+    const prevLabel = btn.textContent; label = prevLabel; const done = () => { btn.textContent = window.atLang()==='ar' ? 'تم النسخ' : 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600); };
+    const fallback = () => { const r = document.createRange(); const node = btn.closest('.channel')?.querySelector('.cval') || rText; r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = window.atLang()==='ar' ? 'محدد، انسخه' : 'Selected, press copy'; };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch(_) { fallback(); }
   }
   document.getElementById('copyResult').addEventListener('click', e => copyText(rText.textContent, e.currentTarget, 'Copy message'));
