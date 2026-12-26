@@ -3,12 +3,16 @@
 Digital loyalty cards for many stores: one card per store, one customer account for all of them.
 Plain HTML, CSS and JavaScript with no build step.
 
-| Page | Who uses it | How they get in |
-|---|---|---|
-| `index.html` | Customers | Phone number and a 6-digit PIN |
-| `cashier.html` | Cashiers | The manager links the device once, then each cashier starts a shift with a 4-digit code |
-| `manager.html` | Store managers | A one-time invitation from AUTO TECH, then phone and PIN |
-| `company.html` | AUTO TECH | A one-time setup link, then email and password |
+There is one address and one sign-in for everyone: a phone number and a PIN. The server knows whose account it is and the app opens that person's side.
+
+| Who | How the account is made |
+|---|---|
+| Customer | Signs up with a phone number and a 6-digit PIN |
+| Store manager | AUTO TECH adds them with the store, and gives them a temporary PIN |
+| Cashier | The manager adds them, and gives them a temporary PIN |
+| AUTO TECH team | An admin adds them. PINs have 8 digits or more |
+
+A temporary PIN lasts 7 days and must be changed at the first sign-in. `cashier.html`, `manager.html` and `company.html` only lead to the same page.
 
 ## How it fits together
 
@@ -20,7 +24,7 @@ Plain HTML, CSS and JavaScript with no build step.
 ## Codes
 
 - Store poster: `#join-` and the store's 6 characters. It never changes, so a printed poster keeps working after the card is edited.
-- Manager invitation: works once, for 48 hours. Till link: works once, for 10 minutes. Reward voucher: works once, for 10 minutes.
+- Reward voucher: works once, for 10 minutes.
 
 ## A design for one store
 

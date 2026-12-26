@@ -230,3 +230,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s2)} legend{padding:
 .sys span b{font-size:var(--t-md);font-weight:var(--w-mid)} .lks.sys span{min-height:76px;gap:2px} .sys small{font-size:var(--t-xs);opacity:.8} .sys input:disabled+span{cursor:not-allowed} .sys input:disabled:not(:checked)+span{opacity:.45} #sysf .help{margin-block-start:var(--s2)}
 /* Live app */
 .busy .btn{pointer-events:none;opacity:.6} .mail{width:100%;border:0;background:none;color:var(--ink-2);text-align:start;padding:0} .tills{margin-block-start:var(--s6)} .pinshow.small1{font-size:38px} .gate form{display:grid;gap:var(--s4)}
+
+/* The one sign-in */
+.entry{display:grid;gap:var(--s4);max-width:440px;padding:var(--s5);border-radius:var(--r-sheet);background:var(--raised);color:var(--ink)} .hero .entry p{margin:0;font-size:var(--t-sm);color:var(--bad,#C0263B)} .entry p:empty{display:none} .entry .btn.text{justify-self:center;min-height:44px;margin:0}
+.hero .copy .newc{margin:var(--s4) 0 0;max-width:440px;text-align:center;font-size:inherit;color:var(--on-navy-2)} .newc .link{color:var(--on-navy);text-decoration:underline;text-underline-offset:4px;min-height:44px}

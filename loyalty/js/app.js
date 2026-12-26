@@ -207,8 +207,8 @@ let from=null;
 const readable = (hash,read) => read('#'+hash);
 function onRoute(){
   const next=location.hash.slice(1)||(SIDE==='cashier'?'till':SIDE==='manager'?'mstats':SIDE==='company'?'hstats':MERCHANTS.length?'home':'start').replace(/^wallet$/,'home'), prev=route;
-  if(next.startsWith('join-')){ if(LIVE) S.want1=readCode('#'+next)?.id; const r=readCode('#'+next); history.replaceState(null,'','#add'); onRoute(); r?ACT.found(r):toast(L('الباركود غير صالح','This code isn’t valid'),'info'); return; }
-  for(const [k,read,use,at] of [['boss',readInvite,startJoin,'mstats'],['link',readLink,useLink,'till']]) if(next.startsWith(k+'-')){ const r=readable(next,read); history.replaceState(null,'','#'+at); if(k==='link') till.store=null; onRoute(); if(!r) toast(L('الرمز غير صالح','This code isn’t valid'),'info'); else setTimeout(()=>use(r),60); return; }
+  if(next.startsWith('join-')&&(!LIVE||CUSTOMER)){ if(LIVE) S.want1=readCode('#'+next)?.id; const r=readCode('#'+next); history.replaceState(null,'','#add'); onRoute(); r?ACT.found(r):toast(L('الباركود غير صالح','This code isn’t valid'),'info'); return; }
+  if(!LIVE) for(const [k,read,use,at] of [['boss',readInvite,startJoin,'mstats'],['link',readLink,useLink,'till']]) if(next.startsWith(k+'-')){ const r=readable(next,read); history.replaceState(null,'','#'+at); if(k==='link') till.store=null; onRoute(); if(!r) toast(L('الرمز غير صالح','This code isn’t valid'),'info'); else setTimeout(()=>use(r),60); return; }
   stopCamera(); if(next!=='home') S.arrange=false;
   if(next===prev) return; if(next!=='maker') { S.edit=S.form=null; }
   const morph = next.startsWith('card-') ? next.slice(5) : prev.startsWith('card-') ? prev.slice(5) : null;

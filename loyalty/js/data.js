@@ -3,6 +3,8 @@
 const NOW = new Date();
 /* The live app keeps its data on the server (js/live.js). Without data-live the pages are a demo kept in this browser. */
 const LIVE = document.body.dataset.live!==undefined;
+/* One app for everyone. The sign-in says whose account it is, and this opens that person's side of it. */
+if(LIVE){ let r=null; try{ r=JSON.parse(localStorage.getItem('lc-role')) }catch{} document.body.dataset.side=['cashier','manager','company'].includes(r)?r:'customer'; }
 const hm = () => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 const CATS = [['all',['الكل','All']],['food',['طعام وقهوة','Food and coffee']],['shop',['تسوّق','Shopping']],['care',['عناية وصحة','Care']],['life',['ثقافة وترفيه','Culture and fun']]];
 const OFFERS = [];   // offers will come from the merchant dashboard
