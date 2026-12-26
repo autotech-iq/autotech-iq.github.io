@@ -235,3 +235,5 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s2)} legend{padding:
 .entry{display:grid;gap:var(--s4);max-width:440px;padding:var(--s5);border-radius:var(--r-sheet);background:var(--raised);color:var(--ink)} .hero .entry p{margin:0;font-size:var(--t-sm);color:var(--bad,#C0263B)} .entry p:empty{display:none} .entry .btn.text{justify-self:center;min-height:44px;margin:0}
 .hero .copy .newc{margin:var(--s4) 0 0;max-width:440px;text-align:center;font-size:inherit;color:var(--on-navy-2)} .newc .link{color:var(--on-navy);text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .help.loud:not(:empty),.hero .entry p.loud:not(:empty){padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:color-mix(in srgb,var(--bad,#C0263B) 10%,transparent);font-weight:var(--w-mid);font-size:var(--t-base,16px)}
+.see{flex:none;min-height:44px;padding:0 var(--s2);margin-inline-end:calc(var(--s2)*-1);color:var(--blue);font-size:var(--t-sm);font-weight:var(--w-mid)}
+.pinc{font-variant-numeric:tabular-nums} .pinc.ok{color:var(--good)} .pinc.bad{color:var(--bad)}

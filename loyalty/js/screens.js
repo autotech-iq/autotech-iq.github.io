@@ -138,7 +138,7 @@ ACT.noop = () => {};
 
 /* Card form */
 const blankForm = () => ({ name:'', colour:'#0B1020', design:'', art:'', logo:'', ink:'', look:'', cat:'food', sys:'points', rate:'10', area:'', rewards:[['','']] });
-const digits = s => String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'');
+const digits = s => String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[,٬\s]/g,'');
 const whole = s => /^\d{1,7}$/.test(digits(s)) ? +digits(s) : NaN;
 function addPreview(){ const f=S.form, rw=f.rewards.map(r=>[whole(r[0]),r[1].trim()]).filter(r=>r[0]>0&&r[1]);
   const m=hydrate({id:'new',name:f.name.trim()||L('اسم المتجر','Store name'),cat:f.cat,colour:f.colour,look:f.look,design:f.design,art:f.art,logo:f.logo,ink:f.ink,sys:f.sys,rate:1,balance:0,rewards:rw.length?rw:[[f.sys==='orders'?10:100,L('أول مكافأة','First reward')]]});
