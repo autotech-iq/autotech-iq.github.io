@@ -1,0 +1,15 @@
+/* AUTO TECH Loyalty: the company's side */
+[data-side=company] #rev{display:none}
+.dash .wide{grid-column:1/-1} .todo .row{padding-block:10px} .todo .row>.i:last-child{color:var(--ink-3)}
+.figs small{font-size:var(--t-md);font-weight:var(--w-text);color:var(--ink-2)}
+.rk{gap:4px} .rk li{display:block} .rk button{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:6px var(--s3);width:100%;padding:8px 0} .rk .v{font-weight:var(--w-mid)} .rk i{grid-column:2/-1} .rk button:hover .b{color:var(--blue)}
+.stt{margin-block:-6px var(--s4)} .col2{display:grid;gap:var(--s7);align-content:start} .mid2 b{font-size:var(--t-3xl);font-weight:var(--w-bold);letter-spacing:-.02em} .mid2{color:var(--ink-2);line-height:1.2} .mid2 b{color:var(--ink)} .col2 .facts{margin-block-start:var(--s2);text-align:center} .dz{border-block-start:1px solid var(--line);padding-block-start:var(--s5)}
+.asks .row{align-items:flex-start;flex-wrap:wrap} .ask1 .g{flex:1 1 220px;gap:3px} .askb{display:flex;gap:var(--s2);flex-wrap:wrap}
+.tl{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:inherit} .tl .g{display:grid;line-height:1.4} .tl:hover .b{color:var(--blue)}
+.plc.one{grid-template-columns:minmax(0,760px)} .rights th:not(:first-child),.rights td:not(:first-child){text-align:center;padding-inline:4px} .rights td .i{margin-inline:auto;color:var(--good);stroke-width:2.4} .rights .no{display:block;width:10px;height:2px;margin-inline:auto;background:var(--line)} .rights th{font-size:var(--t-xs)} 
+#nav .items button{position:relative} .cnt1{position:absolute;inset-block-start:4px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:5px;background:var(--blue);color:var(--on-blue);font-style:normal;font-size:11px;font-weight:var(--w-mid);line-height:18px;text-align:center}
+@media (min-width:1080px){.cnt1{position:static;order:3;margin-inline-start:auto}}
+
+/* Card design in the store form */
+.dsg{gap:var(--s3)} .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--s2)} .dgrid label{position:relative;cursor:pointer} .dgrid span{display:grid;gap:4px;padding:4px;border-radius:14px;border:2px solid transparent} .dgrid :is(img,i){display:block;width:100%;aspect-ratio:1.62;object-fit:cover;border-radius:9px} .dgrid small{font-size:var(--t-xs);text-align:center;line-height:1.35;color:var(--ink-2)} .dgrid :checked+span{border-color:var(--ink)} .dgrid :checked+span small{color:var(--ink);font-weight:var(--w-mid)} .dgrid :focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.ups{display:flex;flex-wrap:wrap;gap:var(--s2)} .dsg .opt{padding:0} .dsg>.btn.text{justify-self:start;padding:0} .colr .own.on input{position:absolute;inset:0;opacity:0;width:100%;height:100%}

@@ -1,0 +1,74 @@
+/* AUTO TECH Loyalty: design tokens.
+   Every colour, size, radius and duration used by the platform is defined here.
+   Merchant colours are NOT here: each merchant carries its own in js/data.js. */
+:root{
+  color-scheme:light;
+
+  /* Colour: surfaces */
+  --bg:#FFFFFF;
+  --fill:#F1F3F8;          /* quiet panels, inputs, unselected chips */
+  --fill-2:#E4E8F1;        /* pressed, empty pixel cells */
+  --raised:#FFFFFF;        /* sheets, banners */
+  --line:#E1E5EE;
+  --line-strong:#858DA6;   /* control outlines, 3:1 on --bg */
+
+  /* Colour: text */
+  --ink:#0B1020;           /* brand navy */
+  --ink-2:#4A526C;
+  --ink-3:#69718B;         /* 4.5:1 on --bg, the lightest text allowed */
+
+  /* Colour: action. Navy is the main button, logo blue marks selection and links */
+  --action:#0B1020;
+  --on-action:#FFFFFF;
+  --blue:#3556F5;
+  --blue-soft:#E9EDFF;
+  --on-blue:#FFFFFF;
+
+  /* Colour: status. Always paired with an icon or word */
+  --good:#0B7A53;  --good-soft:#DDF3E9;
+  --warn:#9A5200;  --warn-soft:#FFEBD3;
+  --bad:#C22A2A;   --bad-soft:#FDE5E4;
+
+  /* Fixed brand surfaces, same in both themes */
+  --navy:#0B1020; --navy-2:#182040; --on-navy:#F4F6FC; --on-navy-2:#A9B2CE;
+
+  /* Type: one family, two scripts */
+  --font:"Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --t-xs:13px; --t-sm:14px; --t-md:16px; --t-lg:18px;
+  --t-xl:22px; --t-2xl:28px; --t-3xl:36px;
+  --t-hero:clamp(38px,6.2vw,72px);
+  --w-text:350; --w-mid:500; --w-bold:600;
+
+  /* Space: 4px base */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  --gutter:20px;
+
+  /* Radius: grows with the size of the object, never one value for all */
+  --r-cell:3px; --r-ctl:12px; --r-card:20px; --r-sheet:28px; --r-full:999px;
+
+  /* Elevation: only things that float above the page */
+  --float:0 18px 50px -12px rgb(11 16 32 / .28);
+
+  /* Motion */
+  --fast:140ms; --base:240ms; --slow:420ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[data-look=dark]{
+  color-scheme:dark;
+  --bg:#0B1020; --fill:#161D35; --fill-2:#29324F; --raised:#161D35;
+  --line:#252E4A; --line-strong:#6F7AA0;
+  --ink:#F4F6FC; --ink-2:#B9C1DA; --ink-3:#96A0BF;
+  --action:#F4F6FC; --on-action:#0B1020;
+  --blue:#93A6FF; --blue-soft:#1E2A5C; --on-blue:#0B1020;
+  --good:#5BD6A5; --good-soft:#123B36;
+  --warn:#FFB866; --warn-soft:#40301F;
+  --bad:#FF9490; --bad-soft:#452028;
+  --float:0 18px 50px -8px rgb(0 0 0 / .6);
+}
+@media (min-width:720px){:root{--gutter:32px;--t-3xl:40px}}
+@media (min-width:1080px){:root{--gutter:48px}}
+
+/* Breakpoints
+     0 to 719     phone: bottom tab bar, single column
+     720 to 1079  tablet: bottom tab bar, two columns where useful
+     1080 and up  desktop: side navigation, split layouts */
