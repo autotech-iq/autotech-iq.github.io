@@ -74,7 +74,7 @@ main:focus{outline:0}
 .lcard .pat{position:absolute;z-index:-1;inset-block:0;inset-inline-end:0;height:100%;width:100%;color:var(--mt)}
 [dir=rtl] .pat:not(.art){transform:scaleX(-1)}
 .pat.art{object-fit:cover} .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--mb) 62%,transparent),transparent 40%,transparent 48%,color-mix(in srgb,var(--mb) 82%,transparent) 88%)}
-:is(.next,.field-c,.scanned,.voucher,.big-offer) .veil{background:color-mix(in srgb,var(--mb) 66%,transparent)} :is(.cov,.wall button) .veil{background:linear-gradient(transparent 25%,color-mix(in srgb,var(--mb) 88%,transparent) 82%)} .wall button .veil{background:color-mix(in srgb,var(--mb) 58%,transparent)} .cover .veil{display:none}
+:is(.next,.scanned,.voucher,.big-offer) .veil{background:color-mix(in srgb,var(--mb) 66%,transparent)} .field-c .veil{--to:to left;background:linear-gradient(transparent 38%,color-mix(in srgb,var(--mb) 78%,transparent) 66%),linear-gradient(var(--to),color-mix(in srgb,var(--mb) 72%,transparent),transparent 72%)} [dir=ltr] .field-c .veil{--to:to right} :is(.cov,.wall button) .veil{background:linear-gradient(transparent 25%,color-mix(in srgb,var(--mb) 88%,transparent) 82%)} .wall button .veil{background:color-mix(in srgb,var(--mb) 58%,transparent)} .cover .veil{display:none}
 .mark{overflow:hidden} .mark img{width:78%;height:78%;object-fit:contain} .mark b{font-weight:var(--w-bold);line-height:1}
 .lcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)}
 .lcard .word{font-size:calc(23px*var(--mz))}
