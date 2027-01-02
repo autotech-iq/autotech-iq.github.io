@@ -174,7 +174,7 @@ FORM.memreset = async()=>{ const r=await ask('h_member_reset',{phone:$('#z-ph').
 async function tick(){ if(document.hidden||!TOK||busy||S.join) return; if(!ready1) return refresh(true); if(TICK){ const r=await call(TICK); if(r.err){ if(['login','off','nostore'].includes(r.err)) signedOut(r.err); return; } if(r.rev===REV) return; REV=r.rev; }
   if(SIDE==='customer'){ const vou=S.vou, n=await pull(true); if(!n) return; if(n.got&&vou){ closeSheet(); render(); toast(L('استلمت مكافأتك','Reward received'),'gift'); } else if(n.fresh&&!document.querySelector('dialog')&&!S.arrange){ if(route==='code') go('home'); else render(); setTimeout(()=>landed(n.fresh),350); } else if(!document.querySelector('dialog')&&!S.arrange) render(); return; }
   refresh(true); }
-let lastTick=0; setInterval(()=>{ const every=SIDE==='customer'?(route==='code'||S.vou?3500:20000):SIDE==='cashier'?60000:30000; if(Date.now()-lastTick>=every){ lastTick=Date.now(); tick(); } },1000);
+let lastTick=0; setInterval(()=>{ const every=SIDE==='customer'?(route==='code'||S.vou?2500:8000):SIDE==='cashier'?60000:30000; if(Date.now()-lastTick>=every){ lastTick=Date.now(); tick(); } },1000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ lastTick=Date.now(); tick(); } });
 
 /* ---------- Start ---------- */
@@ -186,3 +186,10 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ lastTic
   if(SIDE==='customer'&&!TOK&&/^#join-/.test(location.hash)){ S.want1=readCode(location.hash)?.id; history.replaceState(null,'','#start'); }
   if(TOK&&!ready1) document.body.dataset.screen='msetup';
   boot(); const why=S.why||box.get('lc-why',sessionStorage); box.set('lc-why',null,sessionStorage); if(S.want1&&!TOK){ ACT.signup(); toast(L('أنشئ حسابك حتى تُضاف البطاقة','Create your account to add this card'),'info'); } else if(why) toast(say({err:why}),'info'); if(TOK) await refresh(); })();
+
+/* Keep the app's own files on the device, so it opens at once and a weak connection only affects the data.
+   A new version arrives in the background and takes over the next time the app is out of sight. */
+if('serviceWorker' in navigator&&(SERVER||location.search==='?sw')){ const had=!!navigator.serviceWorker.controller; let fresh=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); })).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ fresh=had; });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&fresh&&['home','start'].includes(route)&&!busy&&!document.querySelector('dialog')&&!$('main input')?.value) location.reload(); }); }

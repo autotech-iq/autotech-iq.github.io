@@ -1,0 +1,8 @@
+/* Written by mk_sw.py. Serves the app's own files from the device. Data always comes from the server. */
+const V = 'lc-5538389f9c44', CORE = ['./', 'css/boss.css?v=6', 'css/components.css?v=6', 'css/fonts.css?v=6', 'css/hq.css?v=6', 'css/motion.css?v=6', 'css/screens.css?v=6', 'css/till.css?v=6', 'css/tokens.css?v=6', 'fonts/readex-pro-arabic-wght-normal.woff2', 'img/icon-192.png', 'img/icon.png', 'index.webmanifest', 'js/access.js?v=6', 'js/app.js?v=6', 'js/art.js?v=6', 'js/boss.js?v=6', 'js/data.js?v=6', 'js/hq.js?v=6', 'js/live.js?v=6', 'js/motion.js?v=6', 'js/screens.js?v=6', 'js/till.js?v=6', 'js/vendor-jsqr.js?v=6', 'js/vendor-qrcode.js?v=6', 'fonts/readex-pro-latin-wght-normal.woff2', 'img/logo.png'];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url), base=new URL('./',location).pathname; if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(base)) return; const p=u.pathname.slice(base.length);
+  if(r.mode==='navigate'){ if(p===''||p==='index.html') e.respondWith(caches.open(V).then(c=>c.match('./')).then(x=>x||fetch(r))); return; }
+  if(!/^(css|js|img|fonts)\//.test(p)) return;
+  e.respondWith(caches.open(V).then(async c=>{ const hit=await c.match(r); if(hit) return hit; const x=await fetch(r); if(x.ok&&x.status===200) c.put(r,x.clone()); return x; })); });

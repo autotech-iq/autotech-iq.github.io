@@ -23,14 +23,14 @@ SCREENS.home = () => { const list=mine(), h=NOW.getHours(), scan=`<button class=
 /* Where every card sits, for the state the stack is in */
 function stackLayout(entering){ const ws=$('#ws'); if(!ws) return; const els=[...ws.querySelectorAll('.wc')], w=ws.clientWidth, h=w/1.62, n=els.length, at=els.findIndex(e=>e.dataset.id===W.open), peek=n>8?56:PEEK, ph=at<0?0:$('#wp').offsetHeight;
   let k=0; els.forEach((e,i)=>{ const on=i===at; let y,s=1,z=i+1,d=0;
-    if(at<0){ y=i*peek; d=entering?i*46:Math.abs(i-(W.last??i))*14; }
+    if(at<0){ y=i*peek; d=entering?i*28:Math.abs(i-(W.last??i))*8; }
     else if(on){ y=0; z=90; }
-    else { y=h+ph+34+k*EDGE; s=.94+.06*(k/(n-1)); d=k*16; k++; }
+    else { y=h+ph+34+k*EDGE; s=.94+.06*(k/(n-1)); d=k*8; k++; }
     e.style.setProperty('--y',y.toFixed(1)+'px'); e.style.setProperty('--s',s.toFixed(3)); e.style.setProperty('--d',d+'ms'); e.style.zIndex=z; e.classList.toggle('open',on); e.classList.toggle('tuck',at>=0&&!on);
     const f=e.querySelector('.wf'); f.setAttribute('aria-expanded',on); });
   ws.classList.toggle('has',at>=0); ws.style.height=(at<0?(n-1)*peek+h:h+ph+34+(n-2)*EDGE+(n>1?84:0))+'px'; }
 
-function countTo(el,to){ if(calm()){ el.textContent=to.toLocaleString('en-US'); return; } const t0=performance.now()+140; const run=t=>{ if(!el.isConnected) return; const p=Math.min(1,Math.max(0,(t-t0)/760)), v=Math.round(to*(1-Math.pow(1-p,4))); el.textContent=v.toLocaleString('en-US'); if(p<1&&el.dataset.run==='1') requestAnimationFrame(run); }; el.dataset.run='1'; el.textContent='0'; requestAnimationFrame(run); }
+function countTo(el,to){ if(calm()){ el.textContent=to.toLocaleString('en-US'); return; } const t0=performance.now()+30; const run=t=>{ if(!el.isConnected) return; const p=Math.min(1,Math.max(0,(t-t0)/420)), v=Math.round(to*(1-Math.pow(1-p,4))); el.textContent=v.toLocaleString('en-US'); if(p<1&&el.dataset.run==='1') requestAnimationFrame(run); }; el.dataset.run='1'; el.textContent='0'; requestAnimationFrame(run); }
 
 ACT.wtap = id => { if(W.dragged) return; if(W.open===id){ if(W.flip) return ACT.wflip(); return wclose(); } if(W.open) return wclose(); wopen(id); };
 function wopen(id){ const m=M(id), e=$(`.wc[data-id="${id}"]`); if(!e) return; W.open=id; W.flip=false; const r=ready(m).at(-1);

@@ -50,7 +50,7 @@
   --float:0 18px 50px -12px rgb(11 16 32 / .28);
 
   /* Motion */
-  --fast:140ms; --base:240ms; --slow:420ms;
+  --fast:140ms; --base:180ms; --slow:260ms;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 :root[data-look=dark]{

@@ -215,7 +215,7 @@ ACT.savePoster = async id => { const c=await drawPoster(id); saveFile('autotech-
 let stream=null, scanLoop;
 function stopCamera(){ cancelAnimationFrame(scanLoop); stream?.getTracks().forEach(t=>t.stop()); stream=null; }
 const scanFail = t => { const e=$('#scanErr'); if(e) e.textContent=t; };
-function decode(src,w,h){ const c=document.createElement('canvas'), k=Math.min(1,1000/Math.max(w,h)); c.width=Math.round(w*k); c.height=Math.round(h*k); const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(src,0,0,c.width,c.height); const d=x.getImageData(0,0,c.width,c.height); return jsQR(d.data,c.width,c.height)?.data; }
+function decode(src,w,h){ const c=document.createElement('canvas'), k=Math.min(1,1000/Math.max(w,h)); c.width=Math.round(w*k); c.height=Math.round(h*k); const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(src,0,0,c.width,c.height); const d=x.getImageData(0,0,c.width,c.height); return window.jsQR?.(d.data,c.width,c.height)?.data; }
 function gotCode(text){ if(TILL.includes(route)) return tillCode(text); const r=readCode(text); if(r){ stopCamera(); scanFail(''); if(route==='add') paint(); ACT.found(r); } else scanFail(L('هذا الباركود ليس لمتجر مشارك','This code isn’t from a participating store')); return !!r; }
 ACT.camera = async () => { scanFail('');
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=$('#cam'); if(!v) return stopCamera(); v.srcObject=stream; v.hidden=false; S.camOk=true; $('#finder').classList.add('live'); await v.play();
